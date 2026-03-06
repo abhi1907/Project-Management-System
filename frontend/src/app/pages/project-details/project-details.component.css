@@ -1,0 +1,29 @@
+.container{
+ max-width:1100px;
+}
+
+.board{
+ margin-top:20px;
+}
+
+.column-title{
+ font-weight:600;
+ margin-bottom:15px;
+}
+
+.task-card{
+ margin-bottom:12px;
+ border-radius:8px;
+ transition:0.2s;
+}
+
+.task-card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.task-meta{
+ font-size:13px;
+ color:#666;
+ margin-bottom:6px;
+}

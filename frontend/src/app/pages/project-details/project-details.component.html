@@ -1,0 +1,211 @@
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark bg-dark px-4">
+
+<span class="navbar-brand fw-bold">
+Project Management System
+</span>
+
+<div>
+
+<a routerLink="/dashboard" class="btn btn-outline-light btn-sm me-2">
+Dashboard
+</a>
+
+<button class="btn btn-danger btn-sm" (click)="logout()">
+Logout
+</button>
+
+</div>
+
+</nav>
+
+
+<div class="container mt-4">
+
+<h3 class="mb-4 fw-bold">
+Project Tasks
+</h3>
+
+
+<!-- CREATE / UPDATE TASK -->
+
+<div class="card p-3 mb-4 shadow-sm">
+
+<h5 *ngIf="!editMode">Create Task</h5>
+<h5 *ngIf="editMode">Update Task</h5>
+
+<input
+class="form-control mb-2"
+placeholder="Task Title"
+[(ngModel)]="title">
+
+<textarea
+class="form-control mb-2"
+placeholder="Description"
+[(ngModel)]="description">
+</textarea>
+
+<select class="form-control mb-2" [(ngModel)]="status">
+<option value="todo">Todo</option>
+<option value="in-progress">In Progress</option>
+<option value="completed">Completed</option>
+</select>
+
+<select class="form-control mb-2" [(ngModel)]="priority">
+<option value="low">Low</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+
+<input
+type="date"
+class="form-control mb-3"
+[(ngModel)]="dueDate">
+
+<button
+*ngIf="!editMode"
+class="btn btn-success w-100"
+(click)="addTask()">
+Add Task
+</button>
+
+<button
+*ngIf="editMode"
+class="btn btn-warning w-100"
+(click)="updateTask()">
+Update Task
+</button>
+
+</div>
+
+
+<!-- TASK BOARD -->
+
+<div class="row board">
+
+<!-- TODO -->
+
+<div class="col-md-4">
+
+<h5 class="text-center column-title">Todo</h5>
+
+<div *ngFor="let task of tasks.filter(t => t.status === 'todo')" class="card task-card mb-3">
+
+<div class="card-body">
+
+<h6>{{task.title}}</h6>
+
+<p class="text-muted">{{task.description}}</p>
+
+<div class="task-meta">
+Priority: {{task.priority}}
+</div>
+
+<div class="task-meta">
+Due: {{task.dueDate | date}}
+</div>
+
+<button
+class="btn btn-warning btn-sm me-2"
+(click)="editTask(task)">
+Edit
+</button>
+
+<button
+class="btn btn-danger btn-sm"
+(click)="deleteTask(task._id)">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- IN PROGRESS -->
+
+<div class="col-md-4">
+
+<h5 class="text-center column-title">In Progress</h5>
+
+<div *ngFor="let task of tasks.filter(t => t.status === 'in-progress')" class="card task-card mb-3">
+
+<div class="card-body">
+
+<h6>{{task.title}}</h6>
+
+<p class="text-muted">{{task.description}}</p>
+
+<div class="task-meta">
+Priority: {{task.priority}}
+</div>
+
+<div class="task-meta">
+Due: {{task.dueDate | date}}
+</div>
+
+<button
+class="btn btn-warning btn-sm me-2"
+(click)="editTask(task)">
+Edit
+</button>
+
+<button
+class="btn btn-danger btn-sm"
+(click)="deleteTask(task._id)">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- COMPLETED -->
+
+<div class="col-md-4">
+
+<h5 class="text-center column-title">Completed</h5>
+
+<div *ngFor="let task of tasks.filter(t => t.status === 'completed')" class="card task-card mb-3">
+
+<div class="card-body">
+
+<h6>{{task.title}}</h6>
+
+<p class="text-muted">{{task.description}}</p>
+
+<div class="task-meta">
+Priority: {{task.priority}}
+</div>
+
+<div class="task-meta">
+Due: {{task.dueDate | date}}
+</div>
+
+<button
+class="btn btn-warning btn-sm me-2"
+(click)="editTask(task)">
+Edit
+</button>
+
+<button
+class="btn btn-danger btn-sm"
+(click)="deleteTask(task._id)">
+Delete
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

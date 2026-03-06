@@ -1,0 +1,40 @@
+body{
+background: linear-gradient(135deg,#eef6f7,#dfe9f3);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-wrapper{
+display:flex;
+justify-content:center;
+align-items:center;
+width:100%;
+}
+
+.login-card{
+background:#fff;
+padding:40px;
+border-radius:12px;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+width:100%;
+max-width:420px;
+}
+
+.login-card img{
+width:120px;
+margin-bottom:15px;
+}
+
+.login-card h2{
+font-weight:600;
+margin-bottom:20px;
+}
+
+.login-btn{
+height:45px;
+font-size:16px;
+font-weight:500;
+}

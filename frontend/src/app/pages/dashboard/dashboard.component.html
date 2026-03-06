@@ -1,0 +1,121 @@
+<nav class="navbar navbar-dark bg-dark px-4">
+
+<span class="navbar-brand fw-bold">
+Project Management System
+</span>
+
+<div>
+
+<button class="btn btn-danger btn-sm" (click)="logout()">
+Logout
+</button>
+
+</div>
+
+</nav>
+
+<div class="row">
+
+<!-- LEFT SIDE : CREATE PROJECT -->
+
+<div class="col-md-4">
+
+<div class="card shadow-sm p-3">
+
+<h5 class="mb-3 fw-bold" *ngIf="!editMode">Create Project</h5>
+<h5 class="mb-3 fw-bold" *ngIf="editMode">Update Project</h5>
+<input
+class="form-control mb-2"
+placeholder="Project Name"
+[(ngModel)]="projectName"
+name="projectName">
+
+<textarea
+class="form-control mb-3"
+placeholder="Description"
+[(ngModel)]="description"
+name="description">
+</textarea>
+
+<button
+*ngIf="!editMode"
+class="btn btn-success w-100"
+(click)="createProject()"
+[disabled]="!projectName || !description">
+Create Project
+</button>
+
+<button
+*ngIf="editMode"
+class="btn btn-warning w-100"
+(click)="updateProject()">
+Update Project
+</button>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT SIDE : PROJECT LIST -->
+
+<div class="col-md-8">
+
+<p class="text-muted mb-3">
+Total Projects: {{projects.length}}
+</p>
+<div class="col-md-8">
+<div *ngFor="let project of projects | paginate: { itemsPerPage: 5, currentPage: p }; trackBy: trackById"
+class="card mb-3 shadow-sm project-card">
+
+
+
+<div class="card-body d-flex justify-content-between align-items-center">
+
+<div>
+
+<h5 class="mb-1">{{project.projectName}}</h5>
+
+<p class="text-muted mb-0">
+{{project.description}}
+</p>
+
+</div>
+
+<div class="d-flex gap-2">
+
+<a
+[routerLink]="['/project',project._id]"
+class="btn btn-primary btn-sm">
+Open
+</a>
+
+<button
+class="btn btn-warning btn-sm"
+(click)="editProject(project)">
+Edit
+</button>
+
+<button
+class="btn btn-danger btn-sm"
+(click)="deleteProject(project._id)">
+Delete
+</button>
+
+
+</div>
+
+</div>
+
+</div>
+<!-- PAGINATION CONTROLS HERE -->
+
+<div class="d-flex justify-content-center mt-3">
+
+<pagination-controls
+(pageChange)="p = $event">
+</pagination-controls>
+
+</div>
+
+</div>
